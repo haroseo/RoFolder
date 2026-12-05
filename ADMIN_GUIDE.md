@@ -21,14 +21,16 @@
 
 1. 페이지 하단 "**RoFolder**" 텍스트를 **3초 안에 5번 클릭**
 2. 비밀번호 프롬프트 나타남
-3. 기본 비밀번호 입력: **`RoFolder2026`**
+3. 관리자 비밀번호 입력 (실제 값은 저장소에 기재하지 않습니다)
 
 ```
-⚠️ 비밀번호 변경 권장사항
-src/main.ts의 trackAdminClick() 함수 수정:
-  if (password === 'RoFolder2026') {
-    // → 새 비밀번호로 변경
-  }
+⚠️ 관리자 비밀번호 설정 방법
+- 비밀번호는 저장소·문서·소스에 평문으로 남기지 마세요.
+- 빌드·배포 환경(GitHub Actions Secret / 호스팅 서비스 환경변수)에서만 설정합니다.
+  예) GitHub Actions Secret 이름: VITE_ADMIN_PASSWORD
+- ⚠️ VITE_* 값은 빌드 결과물인 클라이언트 JS 번들에 그대로 포함되어 누구나 읽을 수 있습니다.
+  공개 사이트에서 관리자 인증을 안전하게 쓰려면 서버리스 함수 등 서버 측 검증으로 옮겨야 합니다.
+- 한 번 노출된 비밀번호는 즉시 폐기·교체하세요.
 ```
 
 ### 대시보드 접근 후
@@ -177,17 +179,22 @@ interface DiscordServer {
 
 ### 비밀번호 변경
 
-**파일**: `src/main.ts` (line 630)
+**파일**: `src/main.ts`
 
 ```typescript
 function trackAdminClick() {
   // ...
-  if (password === 'RoFolder2026') {  // ← 여기 변경
+  // 비밀번호는 .env의 VITE_ADMIN_PASSWORD(커밋 금지)로만 주입하고,
+  // 문서·소스에는 실제 값을 적지 않습니다.
+  if (password === config.adminPassword) {
     setAdminToken('admin_access_token_' + Date.now());
     openAdminDashboard();
   }
 }
 ```
+
+> ⚠️ `VITE_ADMIN_PASSWORD`는 빌드 시 클라이언트 번들에 포함됩니다. 값이 공개될 수 있으므로
+> 진짜 접근 제어가 필요하면 서버 측 인증(서버리스 함수/호스팅 인증)으로 이전하세요.
 
 ### 금칙어 추가/제거
 
@@ -222,7 +229,7 @@ if (!checkRateLimit('server_registration', 10, 3600)) {
 
 ```
 1. 푸터 "RoFolder" 텍스트 5회 빠르게 클릭
-2. 비밀번호 입력: RoFolder2026
+2. 관리자 비밀번호 입력 (배포 환경변수로 설정한 값)
 3. 관리자 대시보드 열림 ✓
 ```
 

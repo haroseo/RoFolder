@@ -660,6 +660,8 @@ function openPromoBanner() {
     saveServers();
 
     // Webhook 발송
+    // ⚠️ VITE_WEBHOOK_URL은 클라이언트 번들에 포함되어 누구나 읽을 수 있습니다(쓰기 권한 노출).
+    //    운영 환경에서는 서버리스 함수로 전송을 옮기고 웹훅 URL은 서버 측 환경변수에만 두세요.
     if (config.webhookUrl && config.webhookUrl.startsWith('https://discord.com')) {
       fetch(config.webhookUrl, {
         method: 'POST',
@@ -790,7 +792,7 @@ function openDetailModal(id: number) {
       <p style="font-size: 1.15rem; line-height: 1.8; color: var(--text-primary);">${escapeHtml(server.description)}</p>
     </div>
     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-      <a href="${escapeHtml(server.inviteLink)}" target="_blank" class="submit-button" style="flex: 1; text-decoration: none; text-align: center; min-width: 150px;">🔗 서버 참가하기</a>
+      <a href="${escapeHtml(server.inviteLink)}" target="_blank" rel="noopener noreferrer" class="submit-button" style="flex: 1; text-decoration: none; text-align: center; min-width: 150px;">🔗 서버 참가하기</a>
       <button id="detail-recommend-btn" class="submit-button" style="background: linear-gradient(135deg, #fa8231, #f97316); flex: 1; min-width: 150px;" ${!canRecommend(server.id) ? 'disabled style="opacity: 0.5;"' : ''}>👍 추천하기</button>
       <button id="detail-close-btn" class="detail-button" style="width: auto; padding: 0 2rem;">닫기</button>
     </div>
@@ -1122,6 +1124,7 @@ function approveServer(id: number) {
   renderAdminServersByStatus(currentTab);
   
   // Discord Webhook으로 승인 알림 (선택)
+  // ⚠️ VITE_WEBHOOK_URL은 클라이언트 번들에 포함되어 누구나 읽을 수 있습니다. 서버리스 함수 경유 전송 권장.
   if (config.webhookUrl && config.webhookUrl.startsWith('https://discord.com')) {
     fetch(config.webhookUrl, {
       method: 'POST',
@@ -1385,6 +1388,7 @@ function trackAdminClick() {
     const password = prompt('🔐 관리자 비밀번호를 입력하세요:', '');
     if (password) {
       // 비밀번호 검증 (config에서 읽음)
+      // ⚠️ VITE_ADMIN_PASSWORD는 클라이언트 번들에 포함됩니다. 진짜 접근 제어는 서버 측 인증으로 옮기세요.
       if (password === config.adminPassword) {
         adminPasswordAttempts = 0; // 정확한 비밀번호 입력
         setAdminToken('admin_access_token_' + Date.now());
@@ -1425,8 +1429,8 @@ function renderFooter() {
           <div>
             <h4 style="margin: 0 0 0.75rem 0; color: var(--text-primary); font-size: 0.95rem;">소개</h4>
             <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-              <a href="${config.discordCommunityUrl}" target="_blank" style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem;">💬 디스코드</a>
-              <a href="${config.twitterUrl}" target="_blank" style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem;">𝕏 Twitter</a>
+              <a href="${config.discordCommunityUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem;">💬 디스코드</a>
+              <a href="${config.twitterUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem;">𝕏 Twitter</a>
               <button id="footer-qa" style="background: none; border: none; color: var(--accent-color); cursor: pointer; text-align: left; font-size: 0.85rem; padding: 0;">❓ Q&A</button>
             </div>
           </div>
@@ -1582,7 +1586,7 @@ async function init() {
         <span>${config.siteName}</span>
       </a>
       <div class="nav-links">
-        <a href="${config.originalSiteUrl}" target="_blank" class="nav-link">로폴더 바로가기</a>
+        <a href="${config.originalSiteUrl}" target="_blank" rel="noopener noreferrer" class="nav-link">로폴더 바로가기</a>
         <button id="open-register" class="nav-link nav-link-primary">서버 등록</button>
       </div>
     </header>
