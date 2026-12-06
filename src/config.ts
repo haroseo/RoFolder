@@ -87,5 +87,7 @@ export const config = {
   twitterUrl: import.meta.env.VITE_TWITTER_URL || 'https://twitter.com/rofolder',
   
   // 관리자 비밀번호
+  // ⚠️ VITE_* 값은 빌드 시 클라이언트 번들에 인라인되어 공개됩니다.
+  //    저장소/문서에는 실제 값을 남기지 말고, 가능하면 서버 측 인증으로 검증하세요.
   adminPassword: import.meta.env.VITE_ADMIN_PASSWORD
 };

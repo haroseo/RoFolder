@@ -94,10 +94,12 @@ VITE_DISCORD_FORUM_URL=https://discord.com/channels/YOUR_SERVER_ID/YOUR_FORUM_CH
 VITE_TWITTER_URL=https://twitter.com/your_handle
 
 # Admin Password
-VITE_ADMIN_PASSWORD=RoFolder2026
+VITE_ADMIN_PASSWORD=your_admin_password_here
 ```
 
 ⚠️ **중요**: `.env` 파일은 GitHub에 업로드되지 않습니다 (`.gitignore`에 있음)
+
+⚠️ **주의**: `.env`는 커밋되지 않지만 `VITE_*` 값은 **빌드된 클라이언트 JS 번들에 그대로 포함**됩니다. 공개 사이트에서는 누구나 읽을 수 있으므로 비밀번호·웹훅 URL 같은 비밀값은 VITE_* 대신 서버리스 함수의 서버 측 환경변수로 옮기세요.
 
 ### 3-2) GitHub에서 환경 변수 설정 (Secrets)
 

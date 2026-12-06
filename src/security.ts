@@ -101,7 +101,7 @@ export function isValidServerDescription(description: string): boolean {
  */
 export function verifyAdminPassword(password: string): boolean {
   // 간단한 클라이언트 검증 (실제로는 서버에서 처리해야 함)
-  // SHA256 해시: "RoFolder2026Admin"
+  // 실제 비밀번호 값은 소스에 남기지 않습니다.
   const correctHash = 'c7e8a1b4d9f0e6c8a2b4f1e3d5c7a9b1f3d5e7a9b1c3d5e7f9a1b3c5d7e9f1';
   return hashPassword(password) === correctHash;
 }
